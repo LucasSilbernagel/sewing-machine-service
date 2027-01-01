@@ -1,4 +1,5 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, type AstroUserConfig } from 'astro/config';
 
-export default defineConfig({
-});
+const config: AstroUserConfig = {};
+
+export default defineConfig(config);
