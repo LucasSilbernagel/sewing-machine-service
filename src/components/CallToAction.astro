@@ -1,0 +1,34 @@
+---
+import { business } from "../data/site";
+
+interface Props {
+  title?: string;
+  body?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+
+const {
+  title = "Need help with your machine?",
+  body = "Call Wayne to talk about a repair, service, scissor sharpening, or a lesson. Appointments are required for drop-off.",
+  secondaryHref = "/drop-off",
+  secondaryLabel = "See drop-off details",
+} = Astro.props;
+---
+
+<section class="cta-section" aria-labelledby="cta-title">
+  <div class="container cta-card">
+    <div>
+      <h2 id="cta-title">{title}</h2>
+      <p>{body}</p>
+    </div>
+    <div class="button-row cta-actions">
+      <a class="button" href={business.phoneHref}>
+        Call {business.phoneDisplay}
+      </a>
+      <a class="button button-secondary" href={secondaryHref}>
+        {secondaryLabel}
+      </a>
+    </div>
+  </div>
+</section>

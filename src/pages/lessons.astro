@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CallToAction from "../components/CallToAction.astro";
+import MigratedContent from "../components/MigratedContent.astro";
+import { getPage } from "../utils/content";
+
+const page = getPage("lessons");
+const topics = [
+  "Machine and serger care",
+  "Presser feet and accessories",
+  "Denim seams and hems",
+  "Zippers and buttonholes",
+  "Blind hems and pattern reading",
+  "Serger tension",
+  "Free-motion embroidery",
+  "Thread painting and stipple quilting",
+];
+---
+
+<BaseLayout
+  title="Sewing Machine Lessons"
+  description="One-on-one help with sewing machines, sergers, embroidery machines and software, presser feet, accessories and sewing techniques from Wayne."
+>
+  <PageHero
+    eyebrow="Lessons & guidance"
+    title="Get more confidence from your machine"
+    intro="Would you like to understand your sewing machine or serger better? Wayne would be happy to assist you."
+  />
+
+  <section class="section" aria-labelledby="lessons-heading">
+    <div class="container container-narrow">
+      <h2 id="lessons-heading">Learning shaped around your questions</h2>
+      <MigratedContent content={page.contentHtml} />
+    </div>
+  </section>
+
+  <section class="section section-tinted" aria-labelledby="topics-heading">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Possible topics</p>
+        <h2 id="topics-heading">What would you like to learn?</h2>
+        <p>
+          Bring your machine, accessories and questions. Wayne can help with techniques including:
+        </p>
+      </div>
+      <ul class="check-list">
+        {topics.map((topic) => (
+          <li>{topic}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CallToAction
+    title="Let's work through it together"
+    body="Call Wayne to ask about a lesson for your sewing machine, serger, embroidery machine, software or accessories."
+    secondaryHref="/contact"
+    secondaryLabel="See contact options"
+  />
+</BaseLayout>

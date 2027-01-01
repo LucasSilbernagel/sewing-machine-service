@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CallToAction from "../../components/CallToAction.astro";
+import MigratedContent from "../../components/MigratedContent.astro";
+import { formatDate, workshopPosts, type WorkshopPost } from "../../utils/content";
+
+interface Props {
+  post: WorkshopPost;
+  newer?: WorkshopPost;
+  older?: WorkshopPost;
+}
+
+export function getStaticPaths() {
+  return workshopPosts.map((post, index) => ({
+    params: { slug: post.slug.replace(/^\/blog\//, "") },
+    props: {
+      post,
+      newer: workshopPosts[index - 1],
+      older: workshopPosts[index + 1],
+    },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+---
+
+<BaseLayout title={post.title} description={post.excerpt} image={post.image || undefined}>
+  <article class="section">
+    <div class="container container-narrow">
+      <a class="back-link" href="/blog">
+        <span aria-hidden="true">←</span> All workshop notes
+      </a>
+      <header class="post-header">
+        <p class="eyebrow">Workshop note</p>
+        <h1>{post.title}</h1>
+        <time datetime={post.date}>{formatDate(post.date)}</time>
+      </header>
+
+      <MigratedContent content={post.contentHtml} class="post-prose" />
+
+      <footer class="post-footer">
+        <p>Originally shared by Wayne on {formatDate(post.date)}.</p>
+        <a href={post.sourceUrl}>View the original post</a>
+      </footer>
+
+      <nav class="post-nav" aria-label="Workshop post navigation">
+        {older ? (
+          <a href={older.slug} rel="prev">
+            <span>Older note</span>
+            {older.title}
+          </a>
+        ) : (
+          <span />
+        )}
+        {newer ? (
+          <a href={newer.slug} rel="next">
+            <span>Newer note</span>
+            {newer.title}
+          </a>
+        ) : (
+          <span />
+        )}
+      </nav>
+    </div>
+  </article>
+
+  <CallToAction
+    title="Need help with your machine?"
+    body="Call Wayne and describe what you are noticing. Appointments are required for drop-off in Oliver."
+  />
+</BaseLayout>

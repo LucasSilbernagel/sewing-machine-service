@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CallToAction from "../components/CallToAction.astro";
+import MigratedContent from "../components/MigratedContent.astro";
+import { getPage } from "../utils/content";
+
+const page = getPage("about");
+const text = page.contentHtml.split("<figure>")[0];
+const image = page.images[0];
+---
+
+<BaseLayout
+  title="About Wayne"
+  description="Wayne has more than 35 years of sewing and sewing-machine service experience, dealership experience and factory training across many major brands."
+  image={image.src}
+>
+  <PageHero
+    eyebrow="About Wayne"
+    title="Experience you can feel in every careful adjustment"
+    intro="Wayne has been sewing on and servicing sewing machines for more than 35 years, from foot-powered treadles to modern computerized models."
+  />
+
+  <section class="section" aria-labelledby="experience-heading">
+    <div class="container split">
+      <div>
+        <h2 id="experience-heading">A life around sewing machines</h2>
+        <MigratedContent content={text} />
+      </div>
+      <aside class="card" aria-labelledby="training-heading">
+        <h2 id="training-heading" class="eyebrow">
+          Training & tools
+        </h2>
+        <p>
+          Wayne has participated in factory-technician training for Bernina, Baby Lock, Pfaff,
+          Janome, Elna, Omega and Juki.
+        </p>
+        <p>
+          His workshop uses PB Swiss Tools screwdrivers, Mettler Metrosene Polyester thread and a
+          Wolff Twice As Sharp scissor sharpening system.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-tinted" aria-labelledby="beyond-heading">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Beyond the workbench</p>
+        <h2 id="beyond-heading">Curiosity continues</h2>
+        <p>
+          Wayne enjoys studying math at Okanagan College and creating hand-drawn cards for his love.
+        </p>
+      </div>
+      <figure class="hero-media">
+        <img
+          src={image.src}
+          alt="Black-ink drawing of a wooden bed with a heart-shaped cutout in the footboard"
+          width="1000"
+          height="749"
+          loading="lazy"
+        />
+        <figcaption>A hand-drawn illustration shared on the original About page.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <CallToAction
+    title="Experience the difference careful service makes"
+    body="Call Wayne to talk about your machine, serger, scissors or next lesson."
+  />
+</BaseLayout>

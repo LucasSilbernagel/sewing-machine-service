@@ -1,0 +1,79 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CallToAction from "../components/CallToAction.astro";
+
+const mapUrl =
+  "https://www.google.com/maps/search/?api=1&query=7578+8th+Street+Grand+Forks+BC+V0H+1H0";
+---
+
+<BaseLayout
+  title="Grand Forks Drop-off Location"
+  description="Contact Florence at Caba's Quilting Cottage in Grand Forks to join the wait list for Wayne's periodic sewing machine service visits."
+>
+  <PageHero
+    eyebrow="Grand Forks · Periodic service visits"
+    title="Drop off at Caba's Quilting Cottage"
+    intro="Wayne visits Caba's Quilting Cottage several times a year to service machines. Contact Florence to get on the wait list for a trip."
+  >
+    <div class="button-row" style="margin-top: 28px">
+      <a class="button" href="tel:+12504427052">
+        Call Florence: (250) 442-7052
+      </a>
+    </div>
+  </PageHero>
+
+  <section class="section" aria-labelledby="grand-forks-address-heading">
+    <div class="container card-grid two">
+      <article class="card">
+        <h2 id="grand-forks-address-heading">Address & phone</h2>
+        <address class="address">
+          <strong>Caba's Quilting Cottage</strong>
+          <br />
+          7578 8th Street
+          <br />
+          Grand Forks, BC V0H 1H0
+        </address>
+        <p>
+          <a class="phone-link" href="tel:+12504427052">
+            (250) 442-7052
+          </a>
+        </p>
+        <p>Ask for Florence.</p>
+        <a class="text-link" href={mapUrl}>
+          Open the address in Google Maps <span aria-hidden="true">→</span>
+        </a>
+      </article>
+      <article class="card">
+        <h2>How the wait list works</h2>
+        <p>
+          Wayne visits several times a year. Contact Florence to get on the wait list for one of his
+          trips to Grand Forks.
+        </p>
+        <p>Florence can tell you about the next visit and what to bring.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-tinted" aria-labelledby="grand-forks-prepare-heading">
+    <div class="container container-narrow">
+      <h2 id="grand-forks-prepare-heading">Prepare your machine</h2>
+      <p>
+        Use Wayne's packing checklist and include a note describing the concern and how to reach
+        you.
+      </p>
+      <p class="button-row">
+        <a class="button button-secondary" href="/what-you-should-bring">
+          See what to bring
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <CallToAction
+    title="Questions for Wayne instead?"
+    body="For general repair questions, call Wayne directly. For the Grand Forks wait list, contact Florence at Caba's Quilting Cottage."
+    secondaryHref="/drop-off"
+    secondaryLabel="Compare drop-off locations"
+  />
+</BaseLayout>

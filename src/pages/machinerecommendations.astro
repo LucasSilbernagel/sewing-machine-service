@@ -1,0 +1,92 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CallToAction from "../components/CallToAction.astro";
+import { getPage } from "../utils/content";
+
+const page = getPage("machinerecommendations");
+const [singerImage, pfaffImage] = page.images;
+---
+
+<BaseLayout
+  title="Machine Recommendations"
+  description="Wayne's recommendations for the Singer Quantum Stylist 9960 and Pfaff Passport 2.0 sewing machines."
+  image={singerImage.src}
+>
+  <PageHero
+    eyebrow="Machine recommendations"
+    title="A few machines Wayne feels good about"
+    intro="Recommendations based on hands-on experience, stitch quality, ease of use, construction and value."
+  />
+
+  <section class="section" aria-labelledby="singer-heading">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Singer</p>
+        <h2 id="singer-heading">Quantum Stylist 9960</h2>
+        <p>
+          It has been a long time since Wayne felt comfortable recommending a new Singer. He
+          describes it as nice to sew with and very reasonably priced.
+        </p>
+        <p>
+          <a class="text-link" href="http://www.singerco.com/products/2127/9960-quantum-stylist">
+            Visit the Singer Quantum Stylist 9960 page <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      </div>
+      <figure class="hero-media">
+        <img
+          src={singerImage.src}
+          alt="Singer Quantum Stylist 9960 sewing machine"
+          width="1000"
+          height="750"
+          loading="lazy"
+        />
+        <figcaption>{singerImage.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section-tinted" aria-labelledby="pfaff-heading">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Pfaff</p>
+        <h2 id="pfaff-heading">Passport 2.0</h2>
+        <p>
+          Wayne's friend Wei Hin of Euro Tech Sewing Machine Repair highly recommends this
+          reasonably priced machine.
+        </p>
+        <p>
+          After working on one himself, Wayne noted its very nice stitch quality, easy operation and
+          robust construction.
+        </p>
+        <p>
+          <a class="text-link" href="http://www.sewinginsight.com/pfaff/pfaff-passport-2-0-review/">
+            Read the Pfaff Passport 2.0 review <span aria-hidden="true">→</span>
+          </a>
+        </p>
+        <p>
+          <a class="text-link" href="http://www.pfaff.com/en-US/Machines/passport-2-0">
+            Visit the Pfaff Passport 2.0 page <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      </div>
+      <figure class="hero-media">
+        <img
+          src={pfaffImage.src}
+          alt="Pfaff Passport 2.0 sewing machine"
+          width="1000"
+          height="750"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <CallToAction
+    title="Thinking about a new or used machine?"
+    body="Call Wayne before you buy. He can answer questions about machines and share his practical perspective."
+    secondaryHref="/contact"
+    secondaryLabel="Ask Wayne a question"
+  />
+</BaseLayout>

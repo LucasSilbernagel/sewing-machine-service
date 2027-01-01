@@ -1,0 +1,59 @@
+---
+import { business } from "../data/site";
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <section aria-labelledby="footer-about">
+      <h2 id="footer-about">Sewing Machine Service by Wayne</h2>
+      <p>
+        Quality service, repair and adjustment of sewing machines and sergers, serving Oliver and
+        BC's Southern Interior.
+      </p>
+      <p>By appointment only.</p>
+    </section>
+    <nav aria-labelledby="footer-links">
+      <h2 id="footer-links">Explore</h2>
+      <ul class="footer-links">
+        <li>
+          <a href="/services">Services</a>
+        </li>
+        <li>
+          <a href="/drop-off">Drop-off & pick-up</a>
+        </li>
+        <li>
+          <a href="/what-you-should-bring">What to bring</a>
+        </li>
+        <li>
+          <a href="/testimonials">Testimonials</a>
+        </li>
+        <li>
+          <a href="/machinerecommendations">Machine recommendations</a>
+        </li>
+        <li>
+          <a href="/blog">Workshop notes</a>
+        </li>
+      </ul>
+    </nav>
+    <section aria-labelledby="footer-contact">
+      <h2 id="footer-contact">Get in touch</h2>
+      <ul class="footer-links">
+        <li>
+          <a href={business.phoneHref}>{business.phoneDisplay}</a>
+        </li>
+        <li>
+          <a href={`mailto:${business.email}`}>{business.email}</a>
+        </li>
+        <li>
+          <a href="/contact">Contact & service area</a>
+        </li>
+      </ul>
+    </section>
+  </div>
+  <div class="container footer-bottom">
+    <p>Thoughtful repairs for the machines you rely on.</p>
+    <p>
+      <a href="https://sewingmachineservicebywayne.com/">Original website</a>
+    </p>
+  </div>
+</footer>
