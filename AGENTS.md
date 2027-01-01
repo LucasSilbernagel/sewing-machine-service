@@ -9,20 +9,20 @@ Sewing Machine Service — an Astro-based website.
 ## Development Commands
 
 ```bash
-npm install       # Install dependencies
-npm run dev       # Start dev server at localhost:4321
-npm run build     # Build for production
-npm run test      # Run tests
-npm run lint      # Lint with oxlint
-npm run fmt       # Format with oxfmt
-npm run fmt:check # Check formatting without changing files
+pnpm install       # Install dependencies
+pnpm run dev       # Start dev server at localhost:4321
+pnpm run build     # Build for production
+pnpm run test      # Run tests
+pnpm run lint      # Lint with oxlint
+pnpm run fmt       # Format with oxfmt
+pnpm run fmt:check # Check formatting without changing files
 ```
 
 ## Code Style
 
-- **Linter**: [oxlint](https://oxc.rs/docs/guide/usage/linter.html) — run `npm run lint` before committing
-- **Formatter**: [oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) — run `npm run fmt` to auto-format
-- **CI enforcement**: Both `npm run lint` and `npm run fmt:check` must pass in CI
+- **Linter**: [oxlint](https://oxc.rs/docs/guide/usage/linter.html) — run `pnpm run lint` before committing
+- **Formatter**: [oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) — run `pnpm run fmt` to auto-format
+- **CI enforcement**: Both `pnpm run lint` and `pnpm run fmt:check` must pass in CI
 - Configuration: `.oxlintrc.json` and `.oxfmtrc.json`
 
 ## Test-Driven Development (MANDATORY)
@@ -48,10 +48,10 @@ npm run fmt:check # Check formatting without changing files
 Tests use [Vitest](https://vitest.dev). Place tests alongside source files or in a `tests/` directory following existing patterns.
 
 ```bash
-npm run test           # Unit tests
-npm run test:watch     # Watch mode
-npm run test:coverage  # With coverage report
-npm run test:a11y      # Accessibility tests (axe-core)
+pnpm run test           # Unit tests
+pnpm run test:watch     # Watch mode
+pnpm run test:coverage  # With coverage report
+pnpm run test:a11y      # Accessibility tests (axe-core)
 ```
 
 ## UI Quality (MANDATORY)
@@ -69,7 +69,7 @@ npm run test:a11y      # Accessibility tests (axe-core)
 - **Headings**: Proper heading hierarchy (never skip levels)
 - **Links**: All links must have accessible names
 
-Run `npm run test:a11y` to verify accessibility with axe-core.
+Run `pnpm run test:a11y` to verify accessibility with axe-core.
 
 ### User Experience
 

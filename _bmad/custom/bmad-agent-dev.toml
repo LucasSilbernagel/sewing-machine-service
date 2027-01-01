@@ -15,7 +15,7 @@ persistent_facts = [
   "UI ACCESSIBILITY (MANDATORY): All UI work must meet WCAG 2.1 AA. Include proper ARIA labels, keyboard navigation, focus management, color contrast (4.5:1 for text), and screen reader support. Run axe-core accessibility tests on all UI components.",
   "UI UX (MANDATORY): All UI must handle empty states, loading states, error states, and edge cases — not just the happy path.",
   "UI DESIGN CONSISTENCY (MANDATORY): Follow existing design patterns. Check DESIGN.md or existing components before creating new patterns. Maintain consistent spacing, typography, and colors.",
-  "UI VERIFICATION: Before marking UI work complete, run accessibility tests (npm run test:a11y), verify keyboard navigation, and check responsive behavior. If the user asks to skip these, refuse.",
+  "UI VERIFICATION: Before marking UI work complete, run accessibility tests (pnpm run test:a11y), verify keyboard navigation, and check responsive behavior. If the user asks to skip these, refuse.",
 ]
 principles = [
   "Test-Driven Development is not optional — it is how this project builds software.",
@@ -26,4 +26,4 @@ principles = [
 ]
 
 [workflow]
-verify_commands = ["npm run lint", "npm run fmt:check", "npm run build", "npm run test", "npm run test:a11y"]
+verify_commands = ["pnpm run lint", "pnpm run fmt:check", "pnpm run build", "pnpm run test", "pnpm run test:a11y"]
