@@ -26,4 +26,4 @@ principles = [
 ]
 
 [workflow]
-verify_commands = ["npm run build", "npm run test", "npm run test:a11y"]
+verify_commands = ["npm run lint", "npm run fmt:check", "npm run build", "npm run test", "npm run test:a11y"]

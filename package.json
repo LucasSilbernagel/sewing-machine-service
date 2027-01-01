@@ -1,7 +1,7 @@
 {
   "name": "sewing-machine-service",
-  "type": "module",
   "version": "0.0.1",
+  "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -10,7 +10,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "test:a11y": "vitest run --config vitest.a11y.config.ts"
+    "test:a11y": "vitest run --config vitest.a11y.config.ts",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
   },
   "dependencies": {
     "astro": "^5.0.0"
@@ -19,6 +23,8 @@
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
     "jsdom": "^31.3.0",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
     "vitest": "^5.1.2",
     "vitest-axe": "^0.1.0"
   }

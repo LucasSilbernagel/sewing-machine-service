@@ -13,7 +13,17 @@ npm install       # Install dependencies
 npm run dev       # Start dev server at localhost:4321
 npm run build     # Build for production
 npm run test      # Run tests
+npm run lint      # Lint with oxlint
+npm run fmt       # Format with oxfmt
+npm run fmt:check # Check formatting without changing files
 ```
+
+## Code Style
+
+- **Linter**: [oxlint](https://oxc.rs/docs/guide/usage/linter.html) — run `npm run lint` before committing
+- **Formatter**: [oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) — run `npm run fmt` to auto-format
+- **CI enforcement**: Both `npm run lint` and `npm run fmt:check` must pass in CI
+- Configuration: `.oxlintrc.json` and `.oxfmtrc.json`
 
 ## Test-Driven Development (MANDATORY)
 
