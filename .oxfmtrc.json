@@ -11,6 +11,8 @@
     "*.md",
     "*.toml",
     "*.svg",
+    "*.yml",
+    "*.yaml",
     "package-lock.json",
     "skills-lock.json"
   ]
