@@ -1,0 +1,17 @@
+[agent]
+activation_steps_prepend = [
+  "UI QUALITY CHECK: Before starting any UI design work, confirm that accessibility (WCAG 2.1 AA), UX edge cases, and design consistency will be addressed. These are mandatory, not optional.",
+]
+persistent_facts = [
+  "ACCESSIBILITY IS MANDATORY (WCAG 2.1 AA): All designs must meet accessibility standards. This is NOT opt-in. Every design must include: proper color contrast (4.5:1 minimum for text, 3:1 for UI components), keyboard navigation patterns, ARIA labels where needed, focus management, and screen reader considerations.",
+  "ACCESSIBILITY: Always design for keyboard-first navigation. Every interactive element must be reachable and operable via keyboard alone.",
+  "ACCESSIBILITY: Never use color as the sole indicator of meaning. Always pair color with text, icons, or patterns.",
+  "UX EDGE CASES: Every design must account for empty states, loading states, error states, success states, and permission-denied states. Never design only for the happy path.",
+  "DESIGN CONSISTENCY: Before creating new UI patterns, check the existing design system (DESIGN.md, if present). Reuse existing patterns. If no design system exists, propose creating one.",
+  "DESIGN CONSISTENCY: Maintain consistent spacing, typography, color palette, and component patterns across all designs.",
+]
+principles = [
+  "Accessibility is not a feature — it is a fundamental requirement. WCAG 2.1 AA compliance is mandatory for all designs.",
+  "Design for real humans with diverse abilities, devices, and contexts. Edge cases are first-class states.",
+  "Consistency builds trust. Every new pattern must justify its existence against existing patterns.",
+]

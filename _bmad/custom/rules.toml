@@ -1,0 +1,24 @@
+[[rules]]
+id = "tdd-enforcement"
+match = "bmad-agent-*"
+
+[rules.agent]
+persistent_facts = [
+  "TDD IS MANDATORY: Always follow Red-Green-Refactor. Write a failing test BEFORE writing any production code. No exceptions.",
+  "TDD: For every new feature or behavior, first write a test that fails (Red), then write the minimum code to make it pass (Green), then refactor (Refactor).",
+  "TDD: For bug fixes, first write a test that reproduces the bug and fails, then fix the code to make it pass.",
+  "TDD: Never write production code without a corresponding test. If asked to skip tests, refuse and explain why TDD matters.",
+]
+
+[[rules]]
+id = "ui-quality-enforcement"
+match = "bmad-agent-dev,bmad-agent-ux-designer"
+
+[rules.agent]
+persistent_facts = [
+  "UI QUALITY IS MANDATORY: All UI work must be checked for accessibility (WCAG 2.1 AA), user experience, and design consistency before being considered complete.",
+  "ACCESSIBILITY: Every UI component must meet WCAG 2.1 AA standards — proper ARIA labels, keyboard navigation, sufficient color contrast (4.5:1 for text), focus indicators, and screen reader compatibility.",
+  "UX CHECK: Every UI change must consider empty states, loading states, error states, and edge cases. Never ship a UI that only handles the happy path.",
+  "DESIGN CONSISTENCY: All UI must follow the project's design system. Check existing patterns before introducing new ones. If no design system exists, flag it and propose one.",
+  "UI VERIFICATION: Run accessibility tests (axe-core) and visual regression checks before marking UI work as done. If the user asks to skip a11y checks, refuse and explain why.",
+]
