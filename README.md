@@ -6,16 +6,16 @@ An accessible [Astro](https://astro.build) recreation of [Sewing Machine Service
 
 | Command | Action |
 | :-- | :-- |
-| `npm install` | Install dependencies |
-| `npm run dev` | Start the local dev server at `localhost:4321` |
-| `npm run build` | Build the production site to `dist/` |
-| `npm run preview` | Preview the production build locally |
-| `npm run test` | Run unit and migrated-content tests |
-| `npm run test:a11y` | Build the site and run axe-core against rendered pages |
-| `npm run lint` | Lint with oxlint |
-| `npm run fmt` | Format source files with oxfmt |
-| `npm run fmt:check` | Check formatting without changing files |
-| `npm run scrape` | Re-migrate public content and images from the original website |
+| `pnpm install` | Install dependencies |
+| `pnpm run dev` | Start the local dev server at `localhost:4321` |
+| `pnpm run build` | Build the production site to `dist/` |
+| `pnpm run preview` | Preview the production build locally |
+| `pnpm run test` | Run unit and migrated-content tests |
+| `pnpm run test:a11y` | Build the site and run axe-core against rendered pages |
+| `pnpm run lint` | Lint with oxlint |
+| `pnpm run fmt` | Format source files with oxfmt |
+| `pnpm run fmt:check` | Check formatting without changing files |
+| `pnpm run scrape` | Re-migrate public content and images from the original website |
 
 ## Migration
 
@@ -27,7 +27,7 @@ The scraper uses the existing `jsdom` dev dependency and requires `curl` plus ne
 - `public/images/pages/`
 - `public/images/blog/`
 
-Run `npm run scrape` only when intentionally refreshing the migration. Review the resulting diff before committing. The custom Astro layouts and curated page copy are separate from the generated data.
+Run `pnpm run scrape` only when intentionally refreshing the migration. Review the resulting diff before committing. The custom Astro layouts and curated page copy are separate from the generated data.
 
 ## Project structure
 
@@ -58,8 +58,8 @@ Run `npm run scrape` only when intentionally refreshing the migration. Review th
 ## Verification
 
 ```bash
-npm run test
-npm run test:a11y
-npm run lint
-npm run fmt:check
+pnpm run test
+pnpm run test:a11y
+pnpm run lint
+pnpm run fmt:check
 ```

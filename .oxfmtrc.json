@@ -13,7 +13,7 @@
     "*.svg",
     "*.yml",
     "*.yaml",
-    "package-lock.json",
+    "pnpm-lock.yaml",
     "skills-lock.json"
   ]
 }

@@ -10,7 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "test:a11y": "npm run build && vitest run --config vitest.a11y.config.ts",
+    "test:a11y": "pnpm run build && vitest run --config vitest.a11y.config.ts",
     "scrape": "node scripts/scrape.mjs",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
@@ -28,5 +28,6 @@
     "oxlint": "^1.100.0",
     "vitest": "^5.1.2",
     "vitest-axe": "^0.1.0"
-  }
+  },
+  "packageManager": "pnpm@10.34.10"
 }
