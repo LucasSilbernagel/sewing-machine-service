@@ -1,0 +1,32 @@
+---
+import type { WorkshopPost } from "../utils/content";
+import { formatDate } from "../utils/content";
+
+interface Props {
+  post: WorkshopPost;
+  headingLevel?: "h2" | "h3";
+}
+
+const { post, headingLevel = "h3" } = Astro.props;
+const Heading = headingLevel;
+---
+
+<article class="post-card">
+  {post.image && (
+    <img
+      class="post-card-image"
+      src={post.image}
+      alt={post.imageAlt}
+      width="1000"
+      height="625"
+      loading="lazy"
+    />
+  )}
+  <div class="post-card-content">
+    <time datetime={post.date}>{formatDate(post.date)}</time>
+    <Heading class="post-card-title">
+      <a href={post.slug}>{post.title}</a>
+    </Heading>
+    <p>{post.excerpt}</p>
+  </div>
+</article>

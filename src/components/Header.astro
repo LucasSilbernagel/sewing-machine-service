@@ -1,0 +1,55 @@
+---
+import { business, navigation } from "../data/site";
+
+const path = Astro.url.pathname;
+const sectionPaths: Record<string, string[]> = {
+  "/services": ["/services", "/scissors-sharpening", "/lessons", "/machinerecommendations"],
+  "/drop-off": [
+    "/drop-off",
+    "/waynes-sewing-machine-repair",
+    "/cabas-quilting-cottage",
+    "/what-you-should-bring",
+  ],
+  "/blog": ["/blog"],
+  "/about": ["/about", "/testimonials"],
+  "/contact": ["/contact"],
+};
+
+function isCurrent(href: string) {
+  return sectionPaths[href]?.some((item) => path === item || path.startsWith(`${item}/`));
+}
+---
+
+<header>
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <p>By appointment · Oliver, British Columbia</p>
+      <a href={business.phoneHref}>Call Wayne: {business.phoneDisplay}</a>
+    </div>
+  </div>
+  <div class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Sewing Machine Service by Wayne — home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M14 8h20M14 40h20M17 8c0 7-4 9-4 16s4 9 4 16M31 8c0 7 4 9 4 16s-4 9-4 16M13 17h22M13 31h22" />
+          <path class="brand-thread" d="M31 31c8 1 8 8 3 11-4 2-8-1-6-4 2-4 11-3 14 2" />
+        </svg>
+        <span class="brand-name">
+          Sewing Machine Service <span class="brand-by">by Wayne</span>
+          <span class="brand-tagline">Repair · Service · Lessons</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          {navigation.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>

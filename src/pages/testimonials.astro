@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CallToAction from "../components/CallToAction.astro";
+import MigratedContent from "../components/MigratedContent.astro";
+import { getPage } from "../utils/content";
+
+const page = getPage("testimonials");
+---
+
+<BaseLayout
+  title="Testimonials"
+  description="Read a customer's experience after having her Husqvarna sewing machine serviced by Wayne."
+>
+  <PageHero
+    eyebrow="Testimonials"
+    title="Kind words from a happy sewist"
+    intro="The best measure of a repair is the joy of returning to the projects you love."
+  />
+
+  <section class="section" aria-labelledby="joy-heading">
+    <div class="container container-narrow">
+      <h2 id="joy-heading">“Amazingly well”</h2>
+      <MigratedContent content={page.contentHtml} />
+    </div>
+  </section>
+
+  <CallToAction
+    title="Ready to enjoy your machine again?"
+    body="Call Wayne and tell him what has been frustrating you about your sewing machine or serger."
+  />
+</BaseLayout>

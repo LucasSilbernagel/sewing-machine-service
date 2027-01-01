@@ -1,0 +1,68 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import PostCard from "../../components/PostCard.astro";
+import CallToAction from "../../components/CallToAction.astro";
+import { formatDate, postsByYear, workshopPosts } from "../../utils/content";
+
+const recentPosts = workshopPosts.slice(0, 6);
+const archive = [...postsByYear().entries()].toSorted(([yearA], [yearB]) =>
+  yearB.localeCompare(yearA),
+);
+---
+
+<BaseLayout
+  title="Workshop Notes"
+  description="Photos and descriptions of situations Wayne finds while servicing, repairing and adjusting sewing machines and sergers."
+>
+  <PageHero
+    eyebrow="From Wayne's workbench"
+    title="Workshop notes"
+    intro="Photos and explanations of the situations Wayne discovers while servicing, repairing and adjusting sewing machines and sergers."
+  />
+
+  <section class="section" aria-labelledby="recent-heading">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Latest notes</p>
+        <h2 id="recent-heading">Recently on the workbench</h2>
+      </div>
+      <div class="post-grid">
+        {recentPosts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tinted" aria-labelledby="archive-heading">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Complete archive</p>
+        <h2 id="archive-heading">Browse every note by year</h2>
+        <p>{workshopPosts.length} migrated workshop notes, preserved at their original URLs.</p>
+      </div>
+      {archive.map(([year, posts]) => (
+        <section class="archive-year" aria-labelledby={`year-${year}`}>
+          <h3 id={`year-${year}`}>{year}</h3>
+          <ul class="archive-list">
+            {posts.map((post) => (
+              <li>
+                <a href={post.slug}>
+                  <span>{post.title}</span>
+                  <time datetime={post.date}>{formatDate(post.date)}</time>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <div class="archive-spacer" aria-hidden="true"></div>
+  <CallToAction
+    title="Need help with a similar concern?"
+    body="Call Wayne and describe what your machine is doing. Every machine and situation is different."
+  />
+</BaseLayout>

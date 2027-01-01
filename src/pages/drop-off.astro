@@ -1,0 +1,117 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CallToAction from "../components/CallToAction.astro";
+import { business } from "../data/site";
+---
+
+<BaseLayout
+  title="Drop-off and Pick-up"
+  description="Drop off and pick up your sewing machine, serger or scissors at Wayne's Oliver workshop or during periodic visits to Caba's Quilting Cottage in Grand Forks."
+>
+  <PageHero
+    eyebrow="Drop-off & pick-up"
+    title="Two convenient ways to hand over your machine"
+    intro="Choose Wayne's appointment-only workshop in Oliver or contact Florence about periodic service visits to Grand Forks."
+  />
+
+  <section class="section" aria-labelledby="locations-heading">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Locations</p>
+        <h2 id="locations-heading">Where to drop off</h2>
+      </div>
+      <div class="card-grid two">
+        <article class="card">
+          <p class="eyebrow">Oliver · By appointment</p>
+          <h3>Wayne's Sewing Machine Repair</h3>
+          <address class="address">
+            6220 Main Street
+            <br />
+            Oliver, BC V0H 1T1
+          </address>
+          <p>Entrance is in the back alley, with clear arrival directions on the location page.</p>
+          <p>
+            <a class="phone-link" href={business.phoneHref}>
+              {business.phoneDisplay}
+            </a>
+          </p>
+          <a class="text-link" href="/waynes-sewing-machine-repair">
+            Oliver address & entrance directions <span aria-hidden="true">→</span>
+          </a>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Grand Forks · Periodic visits</p>
+          <h3>Caba's Quilting Cottage</h3>
+          <address class="address">
+            7578 8th Street
+            <br />
+            Grand Forks, BC V0H 1H0
+          </address>
+          <p>
+            Wayne visits several times a year. Contact Florence to join the wait list for a visit.
+          </p>
+          <p>
+            <a class="phone-link" href="tel:+12504427052">
+              (250) 442-7052
+            </a>
+          </p>
+          <a class="text-link" href="/cabas-quilting-cottage">
+            Grand Forks visit details <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tinted" aria-labelledby="steps-heading">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">What to expect</p>
+        <h2 id="steps-heading">Three simple steps</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-number" aria-hidden="true">
+            1
+          </span>
+          <h3>Arrange your visit</h3>
+          <p>
+            Call Wayne in Oliver, or Florence for the Grand Forks wait list. Do not arrive at the
+            Oliver workshop without an appointment.
+          </p>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">
+            2
+          </span>
+          <h3>Bring the important parts</h3>
+          <p>
+            Pack the cord, foot control, bobbin case, relevant feet and a note with the concern and
+            your contact details.
+          </p>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">
+            3
+          </span>
+          <h3>Arrange pick-up</h3>
+          <p>
+            Confirm pick-up when you drop off your machine, scissors or serger so you know how to
+            reach Wayne.
+          </p>
+        </li>
+      </ol>
+      <p class="button-row" style="margin-top: 28px; margin-bottom: 0">
+        <a class="button button-secondary" href="/what-you-should-bring">
+          Open the packing checklist
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <CallToAction
+    title="Ready to arrange a drop-off?"
+    body="Call Wayne to discuss your machine and arrange an appointment in Oliver."
+  />
+</BaseLayout>

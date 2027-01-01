@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { business } from "../data/site";
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The requested page could not be found. Call Wayne for help with sewing machine service and repair."
+>
+  <PageHero
+    eyebrow="404 · Page not found"
+    title="This page seems to have come unthreaded"
+    intro="The address may be old or incorrect. Return to the homepage or call Wayne for help."
+  >
+    <div class="button-row" style="margin-top: 28px">
+      <a class="button" href="/">
+        Return to the homepage
+      </a>
+      <a class="button button-secondary" href={business.phoneHref}>
+        Call {business.phoneDisplay}
+      </a>
+    </div>
+  </PageHero>
+</BaseLayout>

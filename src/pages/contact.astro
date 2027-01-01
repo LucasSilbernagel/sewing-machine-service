@@ -1,0 +1,99 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { business, serviceArea } from "../data/site";
+
+const callbackSubject = encodeURIComponent("Callback list request");
+const callbackBody = encodeURIComponent(
+  "Hello Wayne,\n\nPlease add me to your callback list.\n\nName:\nPhone:\nEmail:\nMachine make and model:\nWhat I need help with:\n\nThank you.",
+);
+const callbackEmail = `mailto:${business.email}?subject=${callbackSubject}&body=${callbackBody}`;
+---
+
+<BaseLayout
+  title="Contact Wayne"
+  description="Call Wayne at (250) 770-8962 or email info@sewingmachineservicebywayne.com about sewing machine repair, service quotes, machines, scissor sharpening and lessons."
+>
+  <PageHero
+    eyebrow="Get in touch"
+    title="Let's talk about your machine"
+    intro="Contact Wayne with questions about repairs, service quotes, buying new or used sewing machines, scissor sharpening, lessons and more."
+  >
+    <div class="button-row" style="margin-top: 28px">
+      <a class="button" href={business.phoneHref}>
+        Call {business.phoneDisplay}
+      </a>
+      <a class="button button-secondary" href={`mailto:${business.email}`}>
+        Email Wayne
+      </a>
+    </div>
+  </PageHero>
+
+  <section class="section" aria-labelledby="contact-options-heading">
+    <div class="container">
+      <h2 id="contact-options-heading" class="eyebrow">
+        Contact options
+      </h2>
+      <div class="card-grid two">
+        <article class="card">
+          <h3>Telephone Wayne</h3>
+          <p>For repairs, appointments, quotes, machines and lessons.</p>
+          <p>
+            <a class="phone-link" href={business.phoneHref}>
+              {business.phoneDisplay}
+            </a>
+          </p>
+          <p>Mobile · Oliver, BC</p>
+        </article>
+        <article class="card">
+          <h3>Email Wayne</h3>
+          <p>
+            Include your name, phone number, machine make and model, and a description of the
+            concern.
+          </p>
+          <p>
+            <a href={`mailto:${business.email}`}>{business.email}</a>
+          </p>
+          <a class="text-link" href={callbackEmail}>
+            Start a callback request email <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tinted" aria-labelledby="appointment-heading">
+    <div class="container container-narrow">
+      <p class="eyebrow">Please note</p>
+      <h2 id="appointment-heading">Appointments are required</h2>
+      <div class="notice">
+        <p>
+          Wayne has used an appointment-only system since March 19, 2021. Please call before
+          visiting the Oliver workshop.
+        </p>
+        <p>
+          If you would like Wayne to notify you when a spot is available, include your name, phone
+          number, email address and machine details in your call or email. Wayne will add you to his
+          callback list.
+        </p>
+      </div>
+      <p class="button-row" style="margin-top: 24px">
+        <a class="button button-secondary" href="/drop-off">
+          See drop-off locations
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="service-area-heading">
+    <div class="container">
+      <p class="eyebrow">Service area</p>
+      <h2 id="service-area-heading">Serving the Southern Interior of British Columbia</h2>
+      <p class="service-area-list">{serviceArea.join(", ")} and beyond.</p>
+      <p>
+        Not sure whether Wayne serves your community? Call{" "}
+        <a href={business.phoneHref}>{business.phoneDisplay}</a> and ask.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

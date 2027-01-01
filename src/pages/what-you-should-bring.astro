@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CallToAction from "../components/CallToAction.astro";
+
+const items = [
+  "Power cord",
+  "Foot control",
+  "Bobbin case",
+  "Zigzag foot",
+  "Buttonhole foot",
+  "Any feet or attachments related to the concern",
+  "Zigzag or regular needle plate",
+  "A note with your concern, name, phone number and email address",
+];
+---
+
+<BaseLayout
+  title="What to Bring"
+  description="Use this checklist to pack your sewing machine or serger for service, including the cord, foot control, bobbin case, important feet and a note."
+>
+  <PageHero
+    eyebrow="Prepare for your appointment"
+    title="What to bring with your machine"
+    intro="Bringing the right parts helps Wayne understand the concern and test your machine the way you actually use it."
+  />
+
+  <section class="section" aria-labelledby="checklist-heading">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Packing checklist</p>
+        <h2 id="checklist-heading">Please include these items</h2>
+      </div>
+      <ul class="check-list">
+        {items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-tinted" aria-labelledby="note-heading">
+    <div class="container container-narrow">
+      <div class="notice">
+        <h2 id="note-heading">Write down what you have noticed</h2>
+        <p>
+          Include any sounds, stitches, error messages or situations that seem to trigger the
+          problem. Add your name, phone number and email address so Wayne can reach you.
+        </p>
+      </div>
+      <p class="button-row" style="margin-top: 24px">
+        <a class="button button-secondary" href="/drop-off">
+          Choose a drop-off location
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <CallToAction
+    title="Questions about what to pack?"
+    body="Call Wayne before your appointment and he can help you decide which parts and accessories to bring."
+  />
+</BaseLayout>

@@ -1,0 +1,86 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CallToAction from "../components/CallToAction.astro";
+import { business } from "../data/site";
+
+const mapUrl = "https://www.google.com/maps/search/?api=1&query=6220+Main+Street+Oliver+BC+V0H+1T1";
+---
+
+<BaseLayout
+  title="Oliver Drop-off Location"
+  description="By-appointment drop-off at Wayne's Sewing Machine Repair, 6220 Main Street, Oliver, BC. Entrance is in the back alley off School Avenue."
+>
+  <PageHero
+    eyebrow="Oliver · By appointment only"
+    title="Drop off at Wayne's Sewing Machine Repair"
+    intro="Call before you come. Wayne's entrance is in the back alley, and these directions will help you find the right door."
+  >
+    <div class="button-row" style="margin-top: 28px">
+      <a class="button" href={business.phoneHref}>
+        Call to arrange an appointment
+      </a>
+    </div>
+  </PageHero>
+
+  <section class="section" aria-labelledby="oliver-address-heading">
+    <div class="container card-grid two">
+      <article class="card">
+        <h2 id="oliver-address-heading">Address & phone</h2>
+        <address class="address">
+          <strong>Wayne's Sewing Machine Repair</strong>
+          <br />
+          6220 Main Street
+          <br />
+          Oliver, BC V0H 1T1
+        </address>
+        <p>
+          <a class="phone-link" href={business.phoneHref}>
+            {business.phoneDisplay}
+          </a>
+        </p>
+        <p>
+          <strong>By appointment only</strong>
+        </p>
+        <a class="text-link" href={mapUrl}>
+          Open the address in Google Maps <span aria-hidden="true">→</span>
+        </a>
+      </article>
+      <article class="card">
+        <h2>Finding the entrance</h2>
+        <p>
+          My entrance is in the back alley. Access the alley from School Avenue between Wine Country
+          ReMax Realty and the Oliver Museum.
+        </p>
+        <p>
+          Enter the second building on the right through the butterscotch-coloured door with signs
+          for Wild Daisy Yoga.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-tinted" aria-labelledby="before-arriving-heading">
+    <div class="container container-narrow">
+      <h2 id="before-arriving-heading">Before you arrive</h2>
+      <ul class="check-list">
+        <li>Call and confirm your appointment</li>
+        <li>Pack the cord, foot control and bobbin case</li>
+        <li>Bring feet related to your concern</li>
+        <li>Include a note with your contact details</li>
+      </ul>
+      <p class="button-row" style="margin-top: 24px">
+        <a class="button button-secondary" href="/what-you-should-bring">
+          Open the full checklist
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <CallToAction
+    title="Plan your Oliver visit"
+    body="Call Wayne first so he can arrange a time for your machine, serger or scissors."
+    secondaryHref="/drop-off"
+    secondaryLabel="See both locations"
+  />
+</BaseLayout>

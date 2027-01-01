@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CallToAction from "../components/CallToAction.astro";
+import MigratedContent from "../components/MigratedContent.astro";
+import { getPage } from "../utils/content";
+
+const page = getPage("scissors-sharpening");
+const text = page.contentHtml.split("<figure>")[0];
+const image = page.images[0];
+---
+
+<BaseLayout
+  title="Scissor Sharpening"
+  description="Expert sharpening and honing for sewing, fabric and embroidery scissors, pinking shears and selected serger blades by Wayne in BC's Southern Interior."
+  image={image.src}
+>
+  <PageHero
+    eyebrow="Scissor sharpening"
+    title="A sharper cut makes sewing more enjoyable"
+    intro="Do your scissors hang up on some fabrics? Maybe your embroidery scissors no longer cut at the tips? Wayne can help."
+  />
+
+  <section class="section" aria-labelledby="sharpening-heading">
+    <div class="container split">
+      <div>
+        <h2 id="sharpening-heading">Sharpening and honing</h2>
+        <MigratedContent content={text} />
+        <div class="notice">
+          <h3>Ask before you bring them in</h3>
+          <p>
+            Call Wayne to ask about your scissors, shears or serger blades and arrange a drop-off
+            appointment.
+          </p>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <img
+          src={image.src}
+          alt="Wayne's blue Twice As Sharp professional scissor sharpening and honing machine on a wooden stand"
+          width="1000"
+          height="1338"
+          loading="lazy"
+        />
+        <figcaption>{image.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <CallToAction
+    title="Ready for a cleaner cut?"
+    body="Call Wayne to ask about sharpening your sewing, fabric or embroidery scissors, pinking shears, or selected serger blades."
+    secondaryHref="/drop-off"
+    secondaryLabel="Arrange a drop-off"
+  />
+</BaseLayout>
