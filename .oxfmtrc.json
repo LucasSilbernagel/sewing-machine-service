@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    "node_modules/**",
+    "dist/**",
+    "coverage/**",
+    ".astro/**",
+    ".agents/**",
+    "_bmad/**",
+    "_bmad-output/**",
+    "*.md",
+    "*.toml",
+    "*.svg",
+    "*.yml",
+    "*.yaml",
+    "package-lock.json",
+    "skills-lock.json"
+  ]
+}

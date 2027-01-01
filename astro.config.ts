@@ -1,4 +1,4 @@
-import { defineConfig, type AstroUserConfig } from 'astro/config';
+import { defineConfig, type AstroUserConfig } from "astro/config";
 
 const config: AstroUserConfig = {};
 

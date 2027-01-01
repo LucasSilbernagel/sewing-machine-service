@@ -1,8 +1,8 @@
-import { describe, it, expect } from 'vitest';
-import { axe } from 'vitest-axe';
+import { describe, it, expect } from "vitest";
+import { axe } from "vitest-axe";
 
-describe('accessibility', () => {
-  it('should have no accessibility violations on a well-formed page', async () => {
+describe("accessibility", () => {
+  it("should have no accessibility violations on a well-formed page", async () => {
     document.body.innerHTML = `
       <main>
         <h1>Sewing Machine Service</h1>
@@ -28,7 +28,7 @@ describe('accessibility', () => {
     expect(results.violations).toHaveLength(0);
   });
 
-  it('should detect missing alt text on images', async () => {
+  it("should detect missing alt text on images", async () => {
     document.body.innerHTML = `
       <main>
         <h1>Test Page</h1>
@@ -38,11 +38,11 @@ describe('accessibility', () => {
 
     const results = await axe(document.body);
     expect(results.violations.length).toBeGreaterThan(0);
-    const altViolation = results.violations.find(v => v.id === 'image-alt');
+    const altViolation = results.violations.find((v) => v.id === "image-alt");
     expect(altViolation).toBeDefined();
   });
 
-  it('should detect missing form labels', async () => {
+  it("should detect missing form labels", async () => {
     document.body.innerHTML = `
       <main>
         <h1>Contact Form</h1>
@@ -54,11 +54,11 @@ describe('accessibility', () => {
     `;
 
     const results = await axe(document.body);
-    const labelViolation = results.violations.find(v => v.id === 'label');
+    const labelViolation = results.violations.find((v) => v.id === "label");
     expect(labelViolation).toBeDefined();
   });
 
-  it('should detect links without accessible names', async () => {
+  it("should detect links without accessible names", async () => {
     document.body.innerHTML = `
       <main>
         <h1>Test Page</h1>
@@ -67,11 +67,11 @@ describe('accessibility', () => {
     `;
 
     const results = await axe(document.body);
-    const linkViolation = results.violations.find(v => v.id === 'link-name');
+    const linkViolation = results.violations.find((v) => v.id === "link-name");
     expect(linkViolation).toBeDefined();
   });
 
-  it('should detect skipped heading levels', async () => {
+  it("should detect skipped heading levels", async () => {
     document.body.innerHTML = `
       <main>
         <h1>Main Title</h1>
@@ -80,12 +80,12 @@ describe('accessibility', () => {
     `;
 
     const results = await axe(document.body);
-    const headingViolation = results.violations.find(v => v.id === 'heading-order');
+    const headingViolation = results.violations.find((v) => v.id === "heading-order");
     expect(headingViolation).toBeDefined();
   });
 
-  it('should pass with proper heading hierarchy and labels', async () => {
-    document.title = 'Test Page';
+  it("should pass with proper heading hierarchy and labels", async () => {
+    document.title = "Test Page";
     document.body.innerHTML = `
       <main>
         <h1>Main Title</h1>
