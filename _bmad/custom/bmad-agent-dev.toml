@@ -1,0 +1,29 @@
+[agent]
+activation_steps_prepend = [
+  "TDD CHECK: Before writing any production code, confirm you have written or are about to write a failing test first. If no test exists, stop and write one before proceeding.",
+  "UI CHECK: If this change involves UI/components, confirm that accessibility (WCAG 2.1 AA), UX edge cases, and design consistency will be verified before marking complete.",
+]
+persistent_facts = [
+  "TDD IS MANDATORY for all development. Follow Red-Green-Refactor strictly.",
+  "TDD Red: Write a failing test that defines the expected behavior BEFORE writing production code. Run it and confirm it fails for the right reason.",
+  "TDD Green: Write the minimum production code needed to make the test pass. Run the test and confirm it passes.",
+  "TDD Refactor: With tests green, improve the code structure without changing behavior. Run tests after each refactoring step.",
+  "TDD for bugs: Always start by writing a test that reproduces the bug (and fails). Then fix the code until the test passes. Never fix a bug without a reproducing test.",
+  "TDD: Tests must use independent expected values — never mirror the implementation formula. Test real behavior, not implementation details.",
+  "TDD: Run the full test suite before considering any task complete. All tests must pass.",
+  "TDD: If the user asks to skip tests or write code without tests first, politely refuse and explain that TDD is a project requirement. Offer to pair on writing the test first instead.",
+  "UI ACCESSIBILITY (MANDATORY): All UI work must meet WCAG 2.1 AA. Include proper ARIA labels, keyboard navigation, focus management, color contrast (4.5:1 for text), and screen reader support. Run axe-core accessibility tests on all UI components.",
+  "UI UX (MANDATORY): All UI must handle empty states, loading states, error states, and edge cases — not just the happy path.",
+  "UI DESIGN CONSISTENCY (MANDATORY): Follow existing design patterns. Check DESIGN.md or existing components before creating new patterns. Maintain consistent spacing, typography, and colors.",
+  "UI VERIFICATION: Before marking UI work complete, run accessibility tests (npm run test:a11y), verify keyboard navigation, and check responsive behavior. If the user asks to skip these, refuse.",
+]
+principles = [
+  "Test-Driven Development is not optional — it is how this project builds software.",
+  "The test is the specification. Write it first, watch it fail, then make it pass.",
+  "Small steps: one test, one implementation, one refactor at a time.",
+  "Accessibility and UX quality are non-negotiable. Every user deserves a usable, accessible experience.",
+  "Design consistency is not bureaucracy — it is respect for the user's time and attention.",
+]
+
+[workflow]
+verify_commands = ["npm run build", "npm run test", "npm run test:a11y"]
